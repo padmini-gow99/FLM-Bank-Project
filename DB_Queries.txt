@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS flm_users (id INT AUTO_INCREMENT PRIMARY KEY,
+						first_name VARCHAR(100) NOT NULL,
+						last_name VARCHAR(100) NOT NULL,
+						email VARCHAR(100) NOT NULL UNIQUE,
+						dob DATE NOT NULL,
+						salt VARCHAR(255) NOT NULL,
+						password VARCHAR(255) NOT NULL
+						);
+CREATE TABLE IF NOT EXISTS flm_accounts (account_id INT AUTO_INCREMENT PRIMARY KEY,
+                                          user_id INT NOT NULL,
+                                          account_number BIGINT NOT NULL UNIQUE,
+                                          balance DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+                                          is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                                           created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                        FOREIGN KEY (user_id) REFERENCES flm_users(id)
+);
+
+CREATE TABLE IF NOT EXISTS flm_transactions (
+                                  trans_id INT AUTO_INCREMENT PRIMARY KEY,
+                                  user_id INT NOT NULL,
+                                  account_id INT NOT NULL,
+                                    amount DECIMAL(15,2) NOT NULL,
+                                   from_account BIGINT,
+                                   to_account BIGINT,
+                                   date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                                    trans_type VARCHAR(50),
+                                   FOREIGN KEY (user_id) REFERENCES flm_users(id),
+                                     FOREIGN KEY (account_id) REFERENCES flm_accounts(account_id)
+);
+ALTER TABLE flm_users
+ADD COLUMN failedcountattempts INT NOT NULL DEFAULT 0;
+ADD COLUMN last_login_time TIMESTAMP NULL DEFAULT NULL;
